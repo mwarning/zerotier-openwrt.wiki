@@ -1,6 +1,6 @@
 Welcome to the zerotier-openwrt wiki!
 
-### How to compile ZeroTier with uClibc++
+### How to compile ZeroTier using uClibc++
 
 Install uClibc++
 ```
