@@ -128,7 +128,7 @@ If it looks similar on your end, reboot your router. **(Yes, you must actually r
 root@LEDE:~# reboot
 ```
 
-After the reboot re-login using SSH and verify the `zt0` interface. The interface `zt0` should be up and running.
+After the reboot, re-login using SSH and verify that the `zt0` interface is up and running. Be aware that the interface name might not end with 0, but some random characters.
 
 ```
 root@LEDE:~# ifconfig zt0
