@@ -1,4 +1,15 @@
-# Layer 3 Routing of ZeroTier clients into an OpenWRT LAN
+## Open OpenWrt Firewall for ZeroTier for Incoming Connections
+
+Add an entry to `/etc/config/firewall`:
+
+```
+config rule
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '9993'
+	option name 'Allow-ZeroTier-Inbound'
+	option src '*'
+```
 
 ## ZeroTier setup on OpenWRT
 
@@ -28,6 +39,7 @@ root@openwrt:~# /etc/init.d/zerotier stop
 ```
 
 ### Create your ZeroTier network
+
 If not already done, create a network on any kind of ZeroTier controller. At least you could use the free service at https://my.zerotier.com to create a network.
 
 My network setup looks like this (! not my real one !):
