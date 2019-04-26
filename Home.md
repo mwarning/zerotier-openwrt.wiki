@@ -241,7 +241,7 @@ Currently we have the following setup:
 ```
 WAN-Interface of the OpenWRT router                   : a public IP on the internet
 IP-Range of the LAN switch on the OpenWRT router      : 192.168.1.0/24
-IP-Address of the zt interface on the OpenWRT router : 172.28.28.1
+IP-Address of the zt interface on the OpenWRT router  : 172.28.28.1
 ZeroTier network route on the OpenWRT router          : 172.28.28.0/24 via zt
 ```
 
