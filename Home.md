@@ -185,18 +185,17 @@ Make sure you `Auth`orize the client, so it can pickup an IP from your network. 
 If you change any network settings for the ZeroTier client running on your OpenWRT router you should reboot the router, because it will sometimes not pick up the changed configuration!
 
 
-After authorization of the OpenWRT router as a ZeroTier client and after a reboot of your router, the router should pickup the config of your network (eg IP address) for its zt0 interface:
+After authorization of the OpenWRT router as a ZeroTier client and after a reboot of your router, the router should pickup the config of your network (eg IP address) for its ztXXXXXXXX interface:
 
 ```
-root@openwrt:~# ifconfig zt0
-zt0       Link encap:Ethernet  HWaddr 6A:2D:25:D7:33:02
-          inet addr:172.28.28.1  Bcast:172.28.28.255  Mask:255.255.255.0
-          inet6 addr: fe80::d432:6dff:febe:dfc4/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:2800  Metric:1
-          RX packets:699 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:707 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000
-          RX bytes:71677 (69.9 KiB)  TX bytes:236370 (230.8 KiB)
+root@openwrt:~# ip a
+... (several networks)
+6: ztXXXXXXXX: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2800 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 6a:04:a7:8b:b8:6a brd ff:ff:ff:ff:ff:ff
+    inet 172.28.28.1/24 brd 172.28.28.255 scope global ztXXXXXXXX
+       valid_lft forever preferred_lft forever
+    inet6 fe80::6804:a7ff:fe8b:b86a/64 scope link 
+       valid_lft forever preferred_lft forever
 ```
 
 It is now a good time to backup the configuration of your OpenWRT router before you continue. 
