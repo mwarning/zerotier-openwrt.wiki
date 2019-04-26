@@ -70,58 +70,56 @@ Network ID: 8ad5123ed69d6f69
 ```
 
 ### Configure ZeroTier on your OpenWRT router using UCI
-The initial start of ZeroTier has created some unique files like your public/private key pair
-
-```
-/var/lib/zerotier-one/identity.public    # Your ZeroTier public key
-/var/lib/zerotier-one/identity.secret    # Your ZeroTier private key
-/var/lib/zerotier-one/authtoken.secret   # Your authentication token for the API (if ever needed)
-```
-
-A look at the `uci` config should show something like this:
+For now, the only method to configure ZeroTier is using the command line and the UCI System (or editing config by hand). SSH into your OpenWRT router. A look at the `uci` config should show something like this:
 
 ```
 root@openwrt:~# uci show zerotier
-```
-
-```
 zerotier.sample_config=zerotier
-zerotier.sample_config.enabled='1'
-zerotier.sample_config.interface='wan'
-zerotier.sample_config.join='8ad5123ed69d6f69'
-zerotier.sample_config.secret='aabbccddee:0:5415e8....many...more...characters'
+zerotier.sample_config.enabled='0'
+zerotier.sample_config.join='8056c2e21c000001'
 ```
 
-The `zerotier.sample_config.secret` is the content of `/var/lib/zerotier-one/authtoken.secret`
-
-#### Join your ZeroTier network with OpenWRT
-
-SSH into your OpenWRT router.
-
-First we will disable the default `sample_config` of ZeroTier using the `uci` command line interface:
+Or if you read the config file:
 
 ```
-root@openwrt:~# uci set zerotier.sample_config.enabled='0'
+root@OpenWrt:~# cat /etc/config/zerotier 
+
+config zerotier sample_config
+	option enabled 0
+
+	# persistent configuration folder (for ZT controller mode)
+	#option config_path '/etc/zerotier'
+
+	#option port '9993'
+
+	# Generate secret on first start
+	option secret ''
+
+	# Join a public network called Earth
+	list join '8056c2e21c000001'
+	#list join '<other_network>'
 ```
 
-Then we will configure a new ZeroTier connection with name `openwrt_network` using `uci`
+This is only a sample config that show you all options that you can configure. To join to your network we will create a new ZeroTier connection with name `openwrt_network` using `uci`:
 
 ```
-root@openwrt:~# uci set zerotier.openwrt_network=zerotier
-root@openwrt:~# uci set zerotier.openwrt_network.interface='wan'
-root@openwrt:~# uci set zerotier.openwrt_network.secret="$(cat /var/lib/zerotier-one/identity.secret)"
-root@openwrt:~# uci add_list zerotier.openwrt_network.join='8ad5123ed69d6f69'
-root@openwrt:~# uci set zerotier.openwrt_network.enabled='1'
-root@openwrt:~# uci commit zerotier
+root@OpenWrt:~# uci set zerotier.openwrt_network=zerotier
+root@OpenWrt:~# uci add_list zerotier.openwrt_network.join='8ad5123ed69d6f69'
+root@OpenWrt:~# uci set zerotier.openwrt_network.enabled='1'
+root@OpenWrt:~# uci commit zerotier
 ```
 
 Hint:
-The **zerotier.openwrt_network.join** config variable is a so called **list**.
+The **zerotier.openwrt_network.join** config variable is a so called **list**. You can add more networks with following command:
+
+```
+root@openwrt:~# uci add_list zerotier.openwrt_network.join='<network id to add to join list>'
+```
 
 If you want to remove a network ID from the list use the following command:
 
 ```
-root@openwrt:~# uci del_list zerotier.openwrt_network.join='<network id to remove from to join list>'
+root@openwrt:~# uci del_list zerotier.openwrt_network.join='<network id to remove from join list>'
 ```
 
 Now verify that `/etc/config/zerotier` represents your config, mine looks like this:
@@ -130,16 +128,12 @@ Now verify that `/etc/config/zerotier` represents your config, mine looks like t
 root@openwrt:~# cat /etc/config/zerotier
 
 config zerotier 'sample_config'
-        option interface 'wan'
-        list join '8056c2e21c000001'
-        option secret '<very long secret number>'
-        option enabled '0'
+	option enabled '0'
+	list join '8056c2e21c000001'
 
 config zerotier 'openwrt_network'
-        option interface 'wan'
-        option secret '<very long secret number>'
-        option enabled '1'
-        list join '8ad5123ed69d6f69'
+	list join '8ad5123ed69d6f69'
+	option enabled '1'
 ```
 
 As you can see, the `sample_config` is **not enabled** while `openwrt_network` **is enabled**.
@@ -150,17 +144,15 @@ If it looks similar on your end, reboot your router. **(Yes, you must actually r
 root@openwrt:~# reboot
 ```
 
-After the reboot, re-login using SSH and verify that the `ztXXXXXXXX` interface is up and running. The XXXXXXXX is generated based on the network ID. zt0 is used as an short placeholder in the examples here.
+After the reboot, re-login using SSH and verify that the `ztXXXXXXXX` interface is up and running. The XXXXXXXX is generated based on the network ID:
 
 ```
-root@openwrt:~# ifconfig zt0
-zt0       Link encap:Ethernet  HWaddr 6A:2D:25:D7:33:02
-          inet6 addr: fe80::682d:25ff:fed7:3302/64 Scope:Link
-          UP BROADCAST RUNNING MULTICAST  MTU:2800  Metric:1
-          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-          TX packets:7 errors:0 dropped:0 overruns:0 carrier:0
-          collisions:0 txqueuelen:1000
-          RX bytes:0 (0.0 B)  TX bytes:738 (738.0 B)
+root@openwrt:~# ip a
+... (several networks)
+6: ztXXXXXXXX: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2800 qdisc fq_codel state UNKNOWN group default qlen 1000
+    link/ether 6a:04:a7:8b:b8:6a brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::6804:a7ff:fe8b:b86a/64 scope link 
+       valid_lft forever preferred_lft forever
 ```
 
 and your ZeroTier client should be in state `online`:
@@ -169,6 +161,21 @@ and your ZeroTier client should be in state `online`:
 root@openwrt:~# zerotier-cli info
 200 info 41c7017c10 ONLINE 1.1.14
 ```
+
+If now we take a look to our config we must have a new option called secret:
+
+```
+root@OpenWrt:~# uci show zerotier
+zerotier.sample_config=zerotier
+zerotier.sample_config.enabled='0'
+zerotier.sample_config.join='8056c2e21c000001'
+zerotier.openwrt_network=zerotier
+zerotier.openwrt_network.join='8ad5123ed69d6f69'
+zerotier.openwrt_network.enabled='1'
+zerotier.openwrt_network.secret='6b3a5d8678:0:...'
+```
+
+The `zerotier.openwrt_network.secret` is the content of `/var/lib/zerotier-one/authtoken.secret`.
 
 After some time, your OpenWrt router should appear within your controller (my.zerotier.com or on your self-hosted one).
 
