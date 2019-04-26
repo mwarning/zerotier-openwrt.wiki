@@ -1,16 +1,3 @@
-## Open OpenWrt Firewall for ZeroTier for Incoming Connections
-
-Add an entry to `/etc/config/firewall`:
-
-```
-config rule
-	option target 'ACCEPT'
-	option proto 'udp'
-	option dest_port '9993'
-	option name 'Allow-ZeroTier-Inbound'
-	option src '*'
-```
-
 ## ZeroTier setup on OpenWRT
 
 ### Installation
@@ -198,7 +185,55 @@ root@openwrt:~# ip a
        valid_lft forever preferred_lft forever
 ```
 
-It is now a good time to backup the configuration of your OpenWRT router before you continue. 
+It is now a good time to backup the configuration of your OpenWRT router before you continue.
+
+### Open OpenWrt Firewall for ZeroTier Incoming Connections
+You need configure your firewall to permit incoming UDP connections to port 9993 to get better performance.
+
+In LuCI go to `Network -> Firewall -> Traffic Rules` and in `Open ports on router` set:
+
+```
+Name: Allow-ZeroTier-Inbound
+Protocol: UPD
+External port: 9993
+```
+
+And press add. You must see a new entry `Allow-ZeroTier-Inbound`:
+```
+Any udp
+From any host in wan
+To any router IP at port 9993 on this device
+Accept input
+```
+
+Press on `Edit` and change `Source zone` from `WAN` to `Any Zone` and `Save and Apply` the changes.
+
+If you prefer use command line:
+
+```
+root@OpenWrt:~# uci add firewall rule
+root@OpenWrt:~# uci set firewall.@rule[-1].name='Allow-ZeroTier-Inbound'
+root@OpenWrt:~# uci set firewall.@rule[-1].src='*'
+root@OpenWrt:~# uci set firewall.@rule[-1].target='ACCEPT'
+root@OpenWrt:~# uci set firewall.@rule[-1].proto='udp'
+root@OpenWrt:~# uci set firewall.@rule[-1].dest_port='9993'
+root@OpenWrt:~# uci commit firewall
+root@OpenWrt:~# /etc/init.d/firewall restart
+```
+
+In any case you must have an entry in `/etc/config/firewall` similar to this:
+
+```
+config rule
+	option enabled '1'
+	option target 'ACCEPT'
+	option proto 'udp'
+	option dest_port '9993'
+	option name 'Allow-ZeroTier-Inbound'
+	option src '*'
+```
+
+Note: The `option enabled '1'` is optional.
 
 ### Configure the routing within OpenWRT
 Currently we have the following setup:
