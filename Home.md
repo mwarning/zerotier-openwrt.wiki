@@ -253,7 +253,7 @@ Go to `Network -> Interfaces`, click on `Add new interface` and enter the follow
 Name of the new interface                : ZeroTier
 Protocol of the new interface            : Unmanaged
 Create a bridge over multiple interfaces : [ ]
-Cover the following interface            : [x] ztXXXXXXXX
+Cover the following interface            : Ethernet Adapter: "ztXXXXXXXX"
 ```
 
 Click on `Submit` and then on `Save and Apply`.
