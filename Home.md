@@ -241,39 +241,39 @@ Currently we have the following setup:
 ```
 WAN-Interface of the OpenWRT router                   : a public IP on the internet
 IP-Range of the LAN switch on the OpenWRT router      : 192.168.1.0/24
-IP-Address of the zt0 interface on the OpenWRT router : 172.28.28.1
-ZeroTier network route on the OpenWRT router          : 172.28.28.0/24 via zt0
+IP-Address of the zt interface on the OpenWRT router : 172.28.28.1
+ZeroTier network route on the OpenWRT router          : 172.28.28.0/24 via zt
 ```
 
 Now we have to do some final setup within the web interface of the OpenWRT router:
 
-Go to `Network->Interfaces`, click on `Add new interface` and enter the following settings:
+Go to `Network -> Interfaces`, click on `Add new interface` and enter the following settings:
 
 ```
-Name of the new interface                : ZT0
+Name of the new interface                : ZeroTier
 Protocol of the new interface            : Unmanaged
 Create a bridge over multiple interfaces : [ ]
-Cover the following interface            : [x] zt0
+Cover the following interface            : [x] ztXXXXXXXX
 ```
 
 Click on `Submit` and then on `Save and Apply`.
 
-Then go to `Network->Firewall`, click on `Add` to create a new zone with the following settings:
+Then go to `Network -> Firewall`, click on `Add` to create a new zone with the following settings:
 
 ```
-Name: zero
+Name: vpn
 Input: accept
 Output: accept
 Forward: accept
-Masquerading: [ ]
+Masquerading: [x]
 MSS clamping: [ ]
-Covered networks: [x] ZT0:
+Covered networks: [x] ZeroTier:
                   [ ] lan:
                   [ ] wan:
                   [ ] wan6:
 Inter-Zone Forwarding
- Allow forward to destionation zones: [x] lan:
-                                      [ ] wan: wan6:
+ Allow forward to destination zones:  [x] lan:
+                                      [x] wan: wan6:
  Allow forward from source zones    : [x] lan:
                                       [ ] wan: wan6:
 ```
@@ -281,6 +281,8 @@ Inter-Zone Forwarding
 Click on `Save & Apply`
 
 I would now reboot the router again to make sure all the config is applied correctly.
+
+HINT: In `Allow forward to destination zones` you only need lan to permit comunication between your hosts, but if you want use OpenWRT router connection as gateway to Internet you must select wan and wan6 as at the example.
 
 ### Tests
 Any ZeroTier client that now joins your ZeroTier Network (in my example: 8ad5123ed69d6f69) should automatically receive an IP address out of the `172.28.28.0/24` range while the ZeroTier client already running on your OpenWRT router has a fixed address of `172.28.28.1`.
