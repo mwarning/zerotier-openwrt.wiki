@@ -162,7 +162,7 @@ zerotier.openwrt_network.enabled='1'
 zerotier.openwrt_network.secret='6b3a5d8678:0:...'
 ```
 
-The `zerotier.openwrt_network.secret` is the content of `/var/lib/zerotier-one/authtoken.secret`.
+The `zerotier.openwrt_network.secret` is the content of `/var/lib/zerotier-one/identity.secret`.
 
 After some time, your OpenWrt router should appear within your controller (my.zerotier.com or on your self-hosted one).
 
