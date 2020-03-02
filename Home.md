@@ -190,7 +190,9 @@ It is now a good time to backup the configuration of your OpenWRT router before 
 ### Open OpenWrt Firewall for ZeroTier Incoming Connections
 You need configure your firewall to permit incoming UDP connections to port 9993 to get better performance.
 
-In LuCI go to `Network -> Firewall -> Traffic Rules` and in `Open ports on router` set:
+#### Using LuCI in OpenWrt 18.06
+
+In OpenWrt 18.06 LuCI go to `Network -> Firewall -> Traffic Rules` and in `Open ports on router` set:
 
 ```
 Name: Allow-ZeroTier-Inbound
@@ -208,7 +210,33 @@ Accept input
 
 Press on `Edit` and change `Source zone` from `WAN` to `Any Zone` and `Save and Apply` the changes.
 
-If you prefer use command line:
+#### Using LuCI in OpenWrt 19.07
+
+In OpenWrt 19.07 LuCI go to `Network -> Firewall -> Traffic Rules` press on `Add`:
+
+```
+Name: Allow-ZeroTier-Inbound
+Protocol: UPD
+Source zone: Any zone
+Destination zone: Device
+Destination port: 9993
+```
+
+And press save. You must see a new entry `Allow-ZeroTier-Inbound`:
+
+```
+Match:
+Incoming IPv4 and IPv6, protocol UDP
+From any zone
+To this device, port 9993
+
+Action:
+Accept input
+```
+
+`Save and Apply` the changes.
+
+#### Using command line in 18.06 or 19.07
 
 ```
 root@OpenWrt:~# uci add firewall rule
@@ -257,6 +285,8 @@ Cover the following interface            : Ethernet Adapter: "ztXXXXXXXX"
 ```
 
 Click on `Submit` and then on `Save and Apply`.
+
+WARNING: The Unmanaged interface **never** shows its IP in LuCI. To see IP must use command `ip a` from CLI.
 
 Then go to `Network -> Firewall`, click on `Add` to create a new zone with the following settings:
 
