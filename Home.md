@@ -164,6 +164,13 @@ zerotier.openwrt_network.secret='6b3a5d8678:0:...'
 
 The `zerotier.openwrt_network.secret` is the content of `/var/lib/zerotier-one/identity.secret`.
 
+**Warning**
+If you don't have `zerotier.openwrt_network.secret` option (or it appears in blank) you must add it to avoid that the system asks for password in every reboot. Simply run:
+```
+root@OpenWrt:~# uci set zerotier.openwrt_network.secret="$(cat /var/lib/zerotier-one/identity.secret)"
+root@OpenWrt:~# uci commit zerotier
+```
+
 After some time, your OpenWrt router should appear within your controller (my.zerotier.com or on your self-hosted one).
 
 Make sure you `Auth`orize the client, so it can pickup an IP from your network. Because we want to later route all traffic of all members of our ZeroTier Network ID into our LAN we make sure, that the ZeroTier IP address of our OpenWRT router is fixed to `172.28.28.1` by setting it up manually within the ZeroTier controller (eg. my.zerotier.com).
