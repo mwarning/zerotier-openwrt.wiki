@@ -44,7 +44,7 @@ My network setup looks like this (! not my real one !):
 ```
 ZeroTier Controller
 -------------------
-Network ID: 8ad5123ed69d6f69
+Network ID: 17d709436cd2ee29
  IPv4 Auto-Assign (advanced)
   [x] Auto-Assign from Range: 172.28.28.1-172.28.28.255
  Managed Routes:
@@ -55,6 +55,12 @@ Network ID: 8ad5123ed69d6f69
   [ ] ZeroTier 6PLANE (/80 routable for each device)
   [ ] Auto-Assign from Range
 ```
+
+Some screenshots of this configuration are shown below:
+
+![Network ID](https://user-images.githubusercontent.com/572924/233325071-a219c0bc-d207-44c7-8fae-d70098fc4ebc.png)
+![Managed Routes](https://user-images.githubusercontent.com/572924/233326963-e0b5a895-ae5c-4436-87b0-1ece38d86377.png)
+![IP Auto-assign](https://user-images.githubusercontent.com/572924/233326767-a0cb4311-7011-4d41-8a77-bc19fee886f5.png)
 
 ### Configure ZeroTier on your OpenWRT router using UCI
 For now, the only method to configure ZeroTier is using the command line and the UCI System (or editing config by hand). SSH into your OpenWRT router. A look at the `uci` config should show something like this:
