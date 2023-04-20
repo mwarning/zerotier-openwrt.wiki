@@ -179,7 +179,10 @@ root@OpenWrt:~# uci commit zerotier
 
 After some time, your OpenWrt router should appear within your controller (my.zerotier.com or on your self-hosted one).
 
-Make sure you `Auth`orize the client, so it can pickup an IP from your network. Because we want to later route all traffic of all members of our ZeroTier Network ID into our LAN we make sure, that the ZeroTier IP address of our OpenWRT router is fixed to `172.28.28.1` by setting it up manually within the ZeroTier controller (eg. my.zerotier.com).
+Make sure you `Auth`orize the client, so it can pickup an IP from your network. Because we want to later route all traffic of all members of our ZeroTier Network ID into our LAN we make sure, that the ZeroTier IP address of our OpenWRT router is fixed to `172.28.28.1` by setting it up manually within the ZeroTier controller (eg. my.zerotier.com). Also make sure that you have checked the _Allow Ethernet Bridging_ option.
+
+![Configured Member](https://user-images.githubusercontent.com/572924/233330962-2813093f-91a7-4ae3-bc42-a54dfc7deb6f.png)
+
 
 **Hint**
 If you change any network settings for the ZeroTier client running on your OpenWRT router you should reboot the router, because it will sometimes not pick up the changed configuration!
