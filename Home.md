@@ -224,7 +224,10 @@ To any router IP at port 9993 on this device
 Accept input
 ```
 
-Press on `Edit` and change `Source zone` from `WAN` to `Any Zone` and `Save and Apply` the changes.
+Press on `Edit` and change `Source zone` from `WAN` to `Any Zone` and `Save and Apply` the changes, should look like this:
+
+![Allow ZeroTier Inbound](https://user-images.githubusercontent.com/572924/233563054-cd03beb7-93e4-406f-abaa-3fe2d901b2d4.png)
+
 
 #### Using LuCI in OpenWrt 19.07
 
@@ -304,6 +307,8 @@ Click on `Submit` and then on `Save and Apply`.
 
 WARNING: The Unmanaged interface **never** shows its IP in LuCI. To see IP must use command `ip a` from CLI.
 
+![ZeroTier Interface](https://user-images.githubusercontent.com/572924/233567080-b2a3e792-aadf-41c3-9196-cc856ff6734d.png)
+
 Then go to `Network -> Firewall`, click on `Add` to create a new zone with the following settings:
 
 ```
@@ -326,9 +331,12 @@ Inter-Zone Forwarding
 
 Click on `Save & Apply`
 
+![ZeroTier Zone Settings](https://user-images.githubusercontent.com/572924/233573420-bf746f89-21f9-4aff-85ea-aa342e1a6167.png)
+
+
 I would now reboot the router again to make sure all the config is applied correctly.
 
-HINT: In `Allow forward to destination zones` you only need lan to permit comunication between your hosts, but if you want use OpenWRT router connection as gateway to Internet you must select wan and wan6 as at the example.
+HINT: In `Allow forward to destination zones` you only need lan to permit comunication between your hosts, but if you want use OpenWRT router connection as gateway to Internet you must select _wan_ and _wan6_.
 
 ### Tests
 Any ZeroTier client that now joins your ZeroTier Network (in my example: 8ad5123ed69d6f69) should automatically receive an IP address out of the `172.28.28.0/24` range while the ZeroTier client already running on your OpenWRT router has a fixed address of `172.28.28.1`.
