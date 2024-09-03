@@ -292,7 +292,9 @@ IP-Address of the zt interface on the OpenWRT router  : 172.28.28.1
 ZeroTier network route on the OpenWRT router          : 172.28.28.0/24 via zt
 ```
 
-Now we have to do some final setup within the web interface of the OpenWRT router:
+Now we have to do some final setup within the web interface of the OpenWRT router.
+
+#### Using LuCI
 
 Go to `Network -> Interfaces`, click on `Add new interface` and enter the following settings:
 
@@ -337,6 +339,36 @@ Click on `Save & Apply`
 I would now reboot the router again to make sure all the config is applied correctly.
 
 HINT: In `Allow forward to destination zones` you only need lan to permit comunication between your hosts, but if you want use OpenWRT router connection as gateway to Internet you must select _wan_ and _wan6_.
+
+#### Using command line
+
+```
+# Create interface
+uci set network.ZeroTier=interface
+uci set network.ZeroTier.proto='none'
+uci set network.ZeroTier.device='ztXXX' # Replace ztXXX with your own ZeroTier interface name
+
+# Create zone
+uci add firewall zone
+uci set firewall.@zone[-1].name='vpn'
+uci set firewall.@zone[-1].input='ACCEPT'
+uci set firewall.@zone[-1].output='ACCEPT'
+uci set firewall.@zone[-1].forward='ACCEPT'
+uci set firewall.@zone[-1].masq='1'
+uci add_list firewall.@zone[-1].network='ZeroTier'
+uci add firewall forwarding
+uci set firewall.@forwarding[-1].src='vpn'
+uci set firewall.@forwarding[-1].dest='lan'
+uci add firewall forwarding
+uci set firewall.@forwarding[-1].src='vpn'
+uci set firewall.@forwarding[-1].dest='wan'
+uci add firewall forwarding
+uci set firewall.@forwarding[-1].src='lan'
+uci set firewall.@forwarding[-1].dest='vpn'
+
+# Commit changes
+uci commit
+```
 
 ### Tests
 Any ZeroTier client that now joins your ZeroTier Network (in my example: 8ad5123ed69d6f69) should automatically receive an IP address out of the `172.28.28.0/24` range while the ZeroTier client already running on your OpenWRT router has a fixed address of `172.28.28.1`.
