@@ -35,6 +35,10 @@ Some screenshots of this configuration are shown below:
 ![Managed Routes](https://user-images.githubusercontent.com/572924/233326963-e0b5a895-ae5c-4436-87b0-1ece38d86377.png)
 ![IP Auto-assign](https://user-images.githubusercontent.com/572924/233326767-a0cb4311-7011-4d41-8a77-bc19fee886f5.png)
 
+**Warning**: Do not forget to configure the route for the `192.168.1.0/24`
+network through `172.28.28.1` if you want the hosts of your ZeroTier network
+to be able to communicate with the hosts of your local network.
+
 Now that you have the network created, you can configure ZeroTier in
 OpenWrt:
 

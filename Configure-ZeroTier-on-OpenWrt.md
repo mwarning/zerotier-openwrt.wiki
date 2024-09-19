@@ -254,14 +254,18 @@ You need configure your firewall to permit incoming UDP connections to port
 
 Just execute the following commands:
 ```
-root@OpenWrt:~# uci add firewall rule
-root@OpenWrt:~# uci set firewall.@rule[-1].name='Allow-ZeroTier-Inbound'
-root@OpenWrt:~# uci set firewall.@rule[-1].src='*'
-root@OpenWrt:~# uci set firewall.@rule[-1].target='ACCEPT'
-root@OpenWrt:~# uci set firewall.@rule[-1].proto='udp'
-root@OpenWrt:~# uci set firewall.@rule[-1].dest_port='9993'
-root@OpenWrt:~# uci commit firewall
-root@OpenWrt:~# /etc/init.d/firewall restart
+uci add firewall rule
+uci set firewall.@rule[-1].name='Allow-ZeroTier-Inbound'
+uci set firewall.@rule[-1].src='*'
+uci set firewall.@rule[-1].target='ACCEPT'
+uci set firewall.@rule[-1].proto='udp'
+uci set firewall.@rule[-1].dest_port='9993'
+uci commit firewall
+```
+
+And restart the firewall to apply the changes:
+```
+/etc/init.d/firewall restart
 ```
 
 This should create an entry similar to this in `/etc/config/firewall`:
