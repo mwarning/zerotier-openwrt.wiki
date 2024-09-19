@@ -100,7 +100,8 @@ root@OpenWrt:~# reboot
 ```
 
 <details>
-<summary>**Tip about networks**</summary>
+<summary><b>Tip about networks</b></summary>
+
 The **zerotier.openwrt_network.join** config variable is a so called
 **list**. You can add more networks with following commands:
 ```
@@ -113,6 +114,7 @@ If you want to remove a network ID from the list use the following commands:
 uci del_list zerotier.openwrt_network.join='<network id to remove from join list>'
 uci commit zerotier
 ```
+
 </details>
 
 After the reboot, re-login using SSH and verify that the `ztXXXXXXXX`

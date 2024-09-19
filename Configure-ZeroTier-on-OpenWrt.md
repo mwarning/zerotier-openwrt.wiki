@@ -133,7 +133,8 @@ root@OpenWrt:~# reboot
 ```
 
 <details>
-<summary>**Tip about networks**</summary>
+<summary><b>Tip about networks</b></summary>
+
 Each network configuration you create is used to join that network, you can
 add more networks if you wish in this way:
 ```
@@ -174,6 +175,7 @@ to it by its number:
 uci delete zerotier.@network[1]
 uci commit zerotier
 ```
+
 </details>
 
 After the reboot, re-login using SSH and verify that the `ztXXXXXXXX`
