@@ -56,6 +56,10 @@ And the zone in `Network -> Firewall`:
 
 ![ZeroTier Zone Settings](https://user-images.githubusercontent.com/572924/233573420-bf746f89-21f9-4aff-85ea-aa342e1a6167.png)
 
+**Note**: Sometimes restarting the firewall does not apply all the changes
+correctly. It is good to reboot the router completely to make sure that the
+changes are correctly applied.
+
 ## Tests
 
 Because of the route we set for the ZeroTier network within the ZeroTier
