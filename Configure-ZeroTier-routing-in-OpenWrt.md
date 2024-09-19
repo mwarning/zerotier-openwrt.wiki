@@ -7,6 +7,8 @@ IP-Address of the zt interface on the OpenWrt router  : 172.28.28.1
 ZeroTier network route on the OpenWrt router          : 172.28.28.0/24 via zt
 ```
 
+## Configure routing
+
 To configure the routing we must create a new OpenWrt interface and a zone
 as detailed below:
 ```
