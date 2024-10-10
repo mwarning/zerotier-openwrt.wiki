@@ -64,7 +64,7 @@ changes are correctly applied.
 
 Because of the route we set for the ZeroTier network within the ZeroTier
 controller (see [Create a network in ZeroTier Central][ZT-Central]) at
-my.zerotier.com (`192.168.1.0/24 via 172.28.18.1`) any of your ZeroTier
+my.zerotier.com (`192.168.1.0/24 via 172.28.28.1`) any of your ZeroTier
 network members can now reach LAN-IPs (`192.168.1.0/24`) behind your OpenWrt
 router.
 
